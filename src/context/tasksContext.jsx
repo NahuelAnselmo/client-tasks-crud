@@ -34,7 +34,6 @@ export function TaskProvider({ children }) {
       }
     } catch (error) {
       notify('Error al borrar la tarea', 'error');
-      console.log(error);
     }
   };
 
@@ -45,7 +44,6 @@ export function TaskProvider({ children }) {
       notify('¡Tarea creada exitosamente!', 'success');
     } catch (error) {
       notify('Error al crear la tarea', 'error');
-      console.log(error);
     }
   };
 
@@ -55,7 +53,6 @@ export function TaskProvider({ children }) {
       return res.data;
     } catch (error) {
       notify('Error al obtener la tarea', 'error');
-      console.error(error);
     }
   };
 
@@ -65,7 +62,6 @@ export function TaskProvider({ children }) {
       notify('¡Tarea actualizada!', 'success');
     } catch (error) {
       notify('Error al actualizar la tarea', 'error');
-      console.error(error);
     }
   };
 

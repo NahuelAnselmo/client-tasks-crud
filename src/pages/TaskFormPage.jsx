@@ -49,7 +49,6 @@ export function TaskFormPage() {
 
   useEffect(() => {
     const loadTask = async () => {
-      // Solo buscar la tarea si params.id existe y NO es 'new'
       if (params.id && params.id !== 'new') {
         const task = await getTask(params.id);
         if (!task) return;

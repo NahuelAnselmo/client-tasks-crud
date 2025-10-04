@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import Cookies from "js-cookie";
-import { loginRequest, registerRequest, verityTokenRequet } from "../api/auth";
+import { loginRequest, logoutRequest, registerRequest, verityTokenRequet } from "../api/auth";
 import { useNotification } from "./NotificationContext";
 
 export const AuthContext = createContext();
@@ -66,12 +66,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
-    Cookies.remove("token");
+const logout = async () => {
+  try {
+    await logoutRequest();   // 💡 pide al backend que borre la cookie
     setUser(null);
     setIsAuthenticated(false);
     notify("Sesión cerrada", "info");
-  };
+  } catch (error) {
+    console.error("Error en logout:", error);
+  }
+};
+
 
   useEffect(() => {
     async function checkLogin() {
